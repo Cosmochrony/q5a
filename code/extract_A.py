@@ -127,7 +127,7 @@ def run(files, window_frac=0.4, plot=True):
     print(f"\nGrand mean A_norm = {np.mean(A_norms):.4f} ± {np.std(A_norms):.4f}")
     print(f"Relative spread   = {np.std(A_norms)/np.mean(A_norms)*100:.2f}%")
     print(f"\nInterpretation:")
-    print(f"  A_norm ≈ 1 means sigma_pair is flat in [n0,n1] → H-w confirmed")
+    print(f"  A_norm ≈ 1 means sigma_pair is flat in [n0,n1] (descriptive; no status for [H-w] is inferred)")
     print(f"  A_norm < 1 means sigma_pair decays within window (expected for power law)")
     print(f"  Stability of A_norm across q is the key test")
 

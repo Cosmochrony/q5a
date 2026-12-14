@@ -48,6 +48,16 @@ recalibration). Note: the script imports `spectral_O12.py` from the O25 reposito
 (`admissibility/o25/code/` in the Cosmochrony workspace); reproducing it requires that
 repository alongside this one.
 
+## Changes in version 3.4
+
+- Completed hypotheses: non-commutation of the admissible generators needs, beyond irreducibility, a fibre of
+  dimension greater than one and a conjugate pair generating the acting group (HeisenbergStructure).
+- Status correction in the published code: `code/analyse_adm_weights.py`, `code/extract_A.py` and
+  `code/admissible_fourier_profile.py` printed verdicts such as "CONFIRMED" for the hypotheses [H-w] and
+  [H-BFS']. The numbers they compute do not confirm these hypotheses, and no paper relies on such a verdict.
+  The scripts now print the measured quantities only. Pairs excluded at $q = 29$ are labelled as excluded,
+  with the cause undiagnosed; the earlier label "rank=0 in window" asserted a cause that was not established.
+
 ## Citation
 
 > J. Beau, *Canonical Fourier Filtration and the Obstruction to a Spatial Continuum Limit*,

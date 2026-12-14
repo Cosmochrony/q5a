@@ -322,7 +322,7 @@ def main():
             print(f"K~{K_max} ~ q/{q_a//K_max if K_max else '?'}  "
                   "-->  moderate spread")
         else:
-            print(f"K~{K_max} ~ q/2  -->  delocalized, [H-BFS'] FAILS as stated")
+            print(f"K~{K_max} ~ q/2  -->  delocalized spectral support")
 
         # Multi-sample
         K_union = K_max
@@ -350,16 +350,16 @@ def main():
             print(f"  {q:>6d}  {Ks:>10d}  {Ku:>10d}  "
                   f"{Ks/q:>8.4f}  {Ks/q**0.5:>12.4f}")
         Ks = [r[1] for r in kq_table]
-        print("\n  Verdict:")
+        print("\n  Observed K_q pattern:")
         if max(Ks) <= 1:
-            print("  K_q = 1 for all primes  =>  "
-                  "[H-BFS'] CONFIRMED: pure Fourier modes")
+            print("  K_q = 1 for all measured primes: pure Fourier modes "
+                  "(finite sample; no status for [H-BFS'] is inferred)")
         elif max(Ks) <= 5:
-            print("  K_q = O(1)  =>  [H-BFS'] HOLDS (finite spectral sparsity)")
+            print("  K_q bounded by 5 at the measured primes (small spectral support)")
         elif all(abs(k/q - kq_table[0][1]/kq_table[0][0]) < 0.05
                  for (q,k,_) in kq_table):
             print(f"  K_q ~ {np.mean([k/q for q,k,_ in kq_table]):.2f}*q  =>  "
-                  "[H-BFS'] FAILS as stated (O(q) spread)")
+                  "spread of order q at the measured primes")
         else:
             rr = [k/q**0.5 for q,k,_ in kq_table]
             print(f"  K_q/sqrt(q) = {min(rr):.2f}..{max(rr):.2f}  "

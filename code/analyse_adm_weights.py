@@ -68,7 +68,7 @@ def analyse_prime(path, seed=42, n_jobs=1):
             iso_all.append(abs(a_q['X'] - a_q['Y']) * q**2)
             flag = ''
         else:
-            flag = '  [NaN — rank=0 in window]'
+            flag = '  [NaN: pair excluded; cause undiagnosed]'
 
         print(f"  ({c:3d},{qc:3d})  {A:>10.5f}  {A_hw:>8.3f}  "
               f"{a_q['X']:>10.5f}  {a_q['Y']:>10.5f}  "
@@ -79,7 +79,8 @@ def analyse_prime(path, seed=42, n_jobs=1):
         print(f"    valid pairs  : {len(A_hw_all)} / {len(pairs)}")
         print(f"    A_hw mean    : {np.mean(A_hw_all):.4f} ± {np.std(A_hw_all):.4f}")
         print(f"    isotropy     : mean |a_X - a_Y|*q² = {np.mean(iso_all):.4f}")
-        print(f"    H-w status   : {'✓ CONFIRMED (A_hw ≈ 2)' if abs(np.mean(A_hw_all)-2)<0.1 else '? CHECK'}")
+        print(f"    |A_hw - 2|   : {abs(np.mean(A_hw_all)-2):.4f}  "
+              "(descriptive; no status for [H-w] is inferred)")
     return {'q': q, 'A_hw_mean': float(np.mean(A_hw_all)) if A_hw_all else np.nan,
             'A_hw_std': float(np.std(A_hw_all)) if A_hw_all else np.nan,
             'n_valid': len(A_hw_all), 'n_pairs': len(pairs)}
