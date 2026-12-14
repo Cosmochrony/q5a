@@ -17,7 +17,7 @@ Workflow per pair p, direction j:
 
 Expected:
   K_q = 1  =>  each admissible vector is a single pure Fourier mode
-  K_q = O(q)  =>  delocalized; [H-BFS'] needs reformulation
+  K_q = O(q)  =>  delocalized
 """
 
 import argparse, glob, importlib.util, os, sys

@@ -55,7 +55,7 @@ repository alongside this one.
 - Status correction in the published code: `code/analyse_adm_weights.py`, `code/extract_A.py` and
   `code/admissible_fourier_profile.py` printed verdicts such as "CONFIRMED" for the hypotheses [H-w] and
   [H-BFS']. The numbers they compute do not confirm these hypotheses, and no paper relies on such a verdict.
-  The scripts now print the measured quantities only. Pairs excluded at $q = 29$ are labelled as excluded,
+  The scripts now print the measured quantities only. Excluded pairs (observed at $q = 29$) are labelled as excluded,
   with the cause undiagnosed; the earlier label "rank=0 in window" asserted a cause that was not established.
 
 ## Citation

@@ -129,7 +129,7 @@ def run(files, window_frac=0.4, plot=True):
     print(f"\nInterpretation:")
     print(f"  A_norm ≈ 1 means sigma_pair is flat in [n0,n1] (descriptive; no status for [H-w] is inferred)")
     print(f"  A_norm < 1 means sigma_pair decays within window (expected for power law)")
-    print(f"  Stability of A_norm across q is the key test")
+    print(f"  Stability of A_norm across q is reported descriptively")
 
     out = {str(q): {k: float(v) if not isinstance(v, np.ndarray) else list(v)
                     for k, v in results[q].items()
@@ -171,7 +171,7 @@ def run(files, window_frac=0.4, plot=True):
             ax.set_xlabel('Prime q')
             ax.set_ylabel('A_norm')
             ax.set_title('Stability of A_norm across primes\n'
-                         '(flat → H-w holds, A well-defined)')
+                         '(flatness across q; descriptive, no status for [H-w] is inferred)')
             ax.legend()
             ax.grid(True, alpha=0.3)
 
